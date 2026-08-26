@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2015 DSE M2 中文解答题库</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre"]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #17202a;
+      --muted: #627082;
+      --line: #d9e0e8;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --accent-soft: #e5f3f1;
+      --warn: #8a4b00;
+      --shadow: 0 14px 34px rgba(29, 41, 57, 0.11);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.72;
+    }
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 24px 18px;
+      border-right: 1px solid var(--line);
+      background: #eef3f5;
+    }
+
+    .brand {
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+      font-weight: 760;
+    }
+
+    .brand-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .lookup {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 6px 18px rgba(29, 41, 57, 0.06);
+    }
+
+    .lookup label {
+      display: grid;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .lookup input,
+    .lookup select {
+      width: 100%;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 9px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .lookup button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #fff;
+      background: var(--accent);
+      font: inherit;
+      font-weight: 720;
+      cursor: pointer;
+    }
+
+    .lookup button:hover {
+      background: var(--accent-strong);
+    }
+
+    .lookup-status {
+      min-height: 20px;
+      margin: 0;
+      color: var(--warn);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .nav-title,
+    .source-title {
+      margin: 20px 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .question-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .question-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .question-nav a.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .source-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .content {
+      min-width: 0;
+      padding: 32px min(5vw, 54px) 56px;
+    }
+
+    .document {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-note {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .document > p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .question {
+      margin: 24px 0;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 22px;
+    }
+
+    .question-kicker {
+      margin-bottom: 4px;
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #eef3f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    .math-block {
+      overflow-x: auto;
+      margin: 14px 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: #fbfcfd;
+    }
+
+    .MathJax {
+      outline: 0;
+    }
+
+    mark {
+      border-radius: 3px;
+      padding: 0 2px;
+      background: #ffe8a3;
+      color: inherit;
+    }
+
+    @media (max-width: 860px) {
+      .shell {
+        display: block;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        padding: 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .lookup {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+      }
+
+      .lookup label:last-of-type,
+      .lookup button,
+      .lookup-status {
+        grid-column: 1 / -1;
+      }
+
+      .question-nav {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .content {
+        padding: 22px 14px 38px;
+      }
+
+      .question {
+        padding: 18px 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .lookup {
+        grid-template-columns: 1fr;
+      }
+
+      .question-nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .shell {
+        display: block;
+      }
+
+      .sidebar,
+      .top-note {
+        display: none;
+      }
+
+      .content {
+        padding: 0;
+      }
+
+      .question {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="题目导航与检索">
+      <div class="brand">
+        <p class="brand-title">2015 DSE M2 题库</p>
+        <p class="brand-meta">支持按年份、卷子编号、题号定位；当前接入 Q1-Q12。</p>
+      </div>
+
+      <form class="lookup" id="lookup-form">
+        <label>
+          年份
+          <input id="year-input" inputmode="numeric" value="2015" autocomplete="off">
+        </label>
+        <label>
+          卷子编号
+          <select id="paper-input">
+            <option value="DSE-M2">DSE-M2</option>
+            <option value="M2">M2</option>
+            <option value="2015-DSE-M2">2015-DSE-M2</option>
+          </select>
+        </label>
+        <label>
+          题号
+          <input id="question-input" inputmode="numeric" min="1" max="12" placeholder="1-12" autocomplete="off">
+        </label>
+        <button type="submit">定位题目</button>
+        <p class="lookup-status" id="lookup-status" aria-live="polite"></p>
+      </form>
+
+      <p class="nav-title">题目导航</p>
+      <nav class="question-nav" id="question-nav">
+        <a href="#q1" data-jump-question="1">Q1</a>
+<a href="#q2" data-jump-question="2">Q2</a>
+<a href="#q3" data-jump-question="3">Q3</a>
+<a href="#q4" data-jump-question="4">Q4</a>
+<a href="#q5" data-jump-question="5">Q5</a>
+<a href="#q6" data-jump-question="6">Q6</a>
+<a href="#q7" data-jump-question="7">Q7</a>
+<a href="#q8" data-jump-question="8">Q8</a>
+<a href="#q9" data-jump-question="9">Q9</a>
+<a href="#q10" data-jump-question="10">Q10</a>
+<a href="#q11" data-jump-question="11">Q11</a>
+<a href="#q12" data-jump-question="12">Q12</a>
+      </nav>
+
+      <p class="source-title">相关文件</p>
+      <ul class="source-list">
+        <li><a href="2015-DSE-M2-中文解答.md">中文解答 Markdown</a></li>
+        <li><a href="2015-DSE-Math%20EP%20M2.pdf">题目 PDF</a></li>
+        <li><a href="2015-DSE-Math%20EP%20M2_MS.pdf">评分参考 PDF</a></li>
+        <li><a href="2015-DSE-Math%20EP%20M2_Perf.pdf">表现报告 PDF</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <article class="document">
+        <p class="top-note">网页由 <code>2015-DSE-M2-中文解答.md</code> 生成；数学内容未改写，公式由 MathJax 渲染。</p>
+        <h1>2015 DSE Mathematics Extended Part Module 2 中文解答</h1>
+<p>资料来源：工作区内 <code>2015-DSE-Math EP M2.pdf</code>，并以 <code>2015-DSE-Math EP M2_MS.pdf</code> 及页面渲染图核对公式。</p>
+<section class="question" id="q1" data-year="2015" data-paper="DSE-M2" data-question="1">
+<div class="question-kicker">Question 1</div>
+<h2>第 1 题</h2>
+<p>题目：用第一原理求 \(\dfrac{d}{dx}(x^5+4)\)。</p>
+<p>由定义，</p>
+<div class="math-block">\[
+\begin{aligned}
+f&#39;(x)&amp;=\lim_{h\to0}\frac{(x+h)^5+4-(x^5+4)}h\\
+&amp;=\lim_{h\to0}\frac{5x^4h+10x^3h^2+10x^2h^3+5xh^4+h^5}{h}\\
+&amp;=\lim_{h\to0}(5x^4+10x^3h+10x^2h^2+5xh^3+h^4)\\
+&amp;=5x^4.
+\end{aligned}
+\]</div>
+<p>答案：\(5x^4\)。</p>
+</section>
+<section class="question" id="q2" data-year="2015" data-paper="DSE-M2" data-question="2">
+<div class="question-kicker">Question 2</div>
+<h2>第 2 题</h2>
+<p>题目：\(y=x\sin x+\cos x\)。</p>
+<p>(a)</p>
+<div class="math-block">\[
+\frac{dy}{dx}=\sin x+x\cos x-\sin x=x\cos x,
+\]</div>
+<div class="math-block">\[
+\frac{d^2y}{dx^2}=\cos x-x\sin x.
+\]</div>
+<p>(b) 题设</p>
+<div class="math-block">\[
+x\frac{d^2y}{dx^2}+k\frac{dy}{dx}+xy=0
+\]</div>
+<p>对一切实数 \(x\) 成立。代入得</p>
+<div class="math-block">\[
+x(\cos x-x\sin x)+kx\cos x+x(x\sin x+\cos x)=(k+2)x\cos x.
+\]</div>
+<p>故 \(k+2=0\)，所以 \(k=-2\)。</p>
+</section>
+<section class="question" id="q3" data-year="2015" data-paper="DSE-M2" data-question="3">
+<div class="question-kicker">Question 3</div>
+<h2>第 3 题</h2>
+<p>题目： (a) 求 \(\int \dfrac1{e^{2u}}\,du\)。 (b) 用代入法求 \(\int_1^9 \dfrac1{\sqrt{x}e^{2\sqrt{x}}}\,dx\)。</p>
+<p>(a)</p>
+<div class="math-block">\[
+\int \frac1{e^{2u}}\,du=\int e^{-2u}\,du=-\frac12 e^{-2u}+C.
+\]</div>
+<p>(b) 令 \(u=\sqrt{x}\)，则 \(x=u^2\)，\(dx=2u\,du\)。当 \(x=1\) 时 \(u=1\)；当 \(x=9\) 时 \(u=3\)。这里 \(dx=2u\,du\) 的因子会与分母的 \(u\) 抵消。</p>
+<div class="math-block">\[
+\int_1^9\frac1{\sqrt{x}e^{2\sqrt{x}}}\,dx
+=\int_1^3\frac1{u e^{2u}}(2u\,du)
+=2\int_1^3e^{-2u}\,du
+=\left[-e^{-2u}\right]_1^3
+=e^{-2}-e^{-6}.
+\]</div>
+</section>
+<section class="question" id="q4" data-year="2015" data-paper="DSE-M2" data-question="4">
+<div class="question-kicker">Question 4</div>
+<h2>第 4 题</h2>
+<p>(a) 用分部积分，取 \(u=\ln x\)，\(dv=x^2dx\)，则 \(du=dx/x\)，\(v=x^3/3\)。</p>
+<div class="math-block">\[
+\int x^2\ln x\,dx=\frac{x^3\ln x}{3}-\frac13\int x^2dx
+=\frac{x^3\ln x}{3}-\frac{x^3}{9}+C.
+\]</div>
+<p>(b) 曲线 \(\Gamma\) 的斜率为 \(9x^2\ln x\)，所以先积分并保留任意常数：</p>
+<div class="math-block">\[
+y=\int 9x^2\ln x\,dx=3x^3\ln x-x^3+C.
+\]</div>
+<p>过 \((1,4)\)：\(4=0-1+C\)，得 \(C=5\)。</p>
+<p>答案：\(y=3x^3\ln x-x^3+5\)。</p>
+</section>
+<section class="question" id="q5" data-year="2015" data-paper="DSE-M2" data-question="5">
+<div class="question-kicker">Question 5</div>
+<h2>第 5 题</h2>
+<p>题目：求实数 \(x,y,z\) 的线性方程组。</p>
+<p>(a)</p>
+<div class="math-block">\[
+\begin{cases}
+x+y+z=2,\\
+2x+3y-3z=4.
+\end{cases}
+\]</div>
+<p>令 \(z=t\)。由第一式 \(x=2-y-t\)。代入第二式：</p>
+<div class="math-block">\[
+2(2-y-t)+3y-3t=4 \Rightarrow y-5t=0 \Rightarrow y=5t.
+\]</div>
+<p>故 \(x=2-6t\)。</p>
+<p>答案：\((x,y,z)=(2-6t,5t,t)\)，其中 \(t\in\mathbb R\)。</p>
+<p>(b)</p>
+<div class="math-block">\[
+\begin{cases}
+x+y+z=2,\\
+2x+3y-3z=4,\\
+3x+2y+kz=6.
+\end{cases}
+\]</div>
+<p>由 (a)，前两式给出 \((x,y,z)=(2-6t,5t,t)\)。代入第三式：</p>
+<div class="math-block">\[
+3(2-6t)+2(5t)+kt=6 \Rightarrow (k-8)t=0.
+\]</div>
+<p>若 \(k=8\)，第三式不再限制 \(t\)，因此任意 \(t\in\mathbb R\) 皆可，解为 \((2-6t,5t,t)\)。 若 \(k\ne8\)，则必须有 \(t=0\)，唯一解为 \((2,0,0)\)。这两种情况已穷尽所有实数 \(k\)。</p>
+</section>
+<section class="question" id="q6" data-year="2015" data-paper="DSE-M2" data-question="6">
+<div class="question-kicker">Question 6</div>
+<h2>第 6 题</h2>
+<p>(a) 若 \(M^T=-M\)，则</p>
+<div class="math-block">\[
+|M|=|M^T|=|-M|=(-1)^3|M|=-|M|.
+\]</div>
+<p>其中 \(|M^T|=|M|\)，而三阶矩阵每一行同乘 \(-1\) 会使行列式乘以 \((-1)^3=-1\)。所以 \(2|M|=0\)，即 \(|M|=0\)。</p>
+<p>(b) 给定</p>
+<div class="math-block">\[
+A=\begin{pmatrix}-1&amp;a&amp;b\\-a&amp;-1&amp;-8\\-b&amp;8&amp;-1\end{pmatrix}.
+\]</div>
+<p>(i)</p>
+<div class="math-block">\[
+A+I=\begin{pmatrix}0&amp;a&amp;b\\-a&amp;0&amp;-8\\-b&amp;8&amp;0\end{pmatrix}.
+\]</div>
+<p>它满足 \((A+I)^T=-(A+I)\)，是 \(3\times3\) 反对称矩阵。由 (a)，\(|A+I|=0\)。</p>
+<p>(ii) 也可直接用因式分解：</p>
+<div class="math-block">\[
+A^3+I=(A+I)(A^2-A+I).
+\]</div>
+<p>因此</p>
+<div class="math-block">\[
+|A^3+I|=|A+I|\,|A^2-A+I|=0.
+\]</div>
+<p>故 \(A^3+I\) 是奇异矩阵。该说法正确。</p>
+</section>
+<section class="question" id="q7" data-year="2015" data-paper="DSE-M2" data-question="7">
+<div class="question-kicker">Question 7</div>
+<h2>第 7 题</h2>
+<p>(a)</p>
+<div class="math-block">\[
+\sin^2x\cos^2x=(\sin x\cos x)^2=\left(\frac{\sin2x}{2}\right)^2
+=\frac{\sin^22x}{4}=\frac{1-\cos4x}{8}.
+\]</div>
+<p>(b) \(f(x)=\sin^4x+\cos^4x\)。</p>
+<div class="math-block">\[
+f(x)=(\sin^2x+\cos^2x)^2-2\sin^2x\cos^2x
+=1-2\cdot\frac{1-\cos4x}{8}
+=\frac34+\frac14\cos4x.
+\]</div>
+<p>故 \(A=1/4,B=4,C=3/4\)。</p>
+<p>解 \(8f(x)=7\)：</p>
+<div class="math-block">\[
+8\left(\frac34+\frac14\cos4x\right)=7
+\Rightarrow 6+2\cos4x=7
+\Rightarrow \cos4x=\frac12.
+\]</div>
+<p>当 \(0\le x\le \pi/2\) 时，\(0\le4x\le2\pi\)，故</p>
+<div class="math-block">\[
+4x=\frac\pi3,\frac{5\pi}3.
+\]</div>
+<p>答案：\(x=\pi/12,5\pi/12\)。</p>
+</section>
+<section class="question" id="q8" data-year="2015" data-paper="DSE-M2" data-question="8">
+<div class="question-kicker">Question 8</div>
+<h2>第 8 题</h2>
+<p>(a) 证明：对所有正整数 \(n\)，</p>
+<div class="math-block">\[
+\sin\frac{x}{2}\sum_{k=1}^n\cos kx=\sin\frac{nx}{2}\cos\frac{(n+1)x}{2}.
+\]</div>
+<p>当 \(n=1\)，左边为 \(\sin(x/2)\cos x\)，右边为 \(\sin(x/2)\cos x\)，成立。</p>
+<p>假设某正整数 \(r\) 时命题成立，即</p>
+<div class="math-block">\[
+\sin\frac{x}{2}\sum_{k=1}^r\cos kx=\sin\frac{rx}{2}\cos\frac{(r+1)x}{2}.
+\]</div>
+<p>则</p>
+<div class="math-block">\[
+\begin{aligned}
+\sin\frac{x}{2}\sum_{k=1}^{r+1}\cos kx
+&amp;=\sin\frac{rx}{2}\cos\frac{(r+1)x}{2}+\sin\frac{x}{2}\cos(r+1)x\\
+&amp;=\frac12\left[\sin\frac{(2r+1)x}{2}-\sin\frac{x}{2}\right]
++\frac12\left[\sin\frac{(2r+3)x}{2}-\sin\frac{(2r+1)x}{2}\right]\\
+&amp;=\frac12\left[\sin\frac{(2r+3)x}{2}-\sin\frac{x}{2}\right]\\
+&amp;=\sin\frac{(r+1)x}{2}\cos\frac{(r+2)x}{2}.
+\end{aligned}
+\]</div>
+<p>所以若 \(n=r\) 成立，则 \(n=r+1\) 也成立。由数学归纳法，命题对所有正整数 \(n\) 成立。</p>
+<p>(b) 取 \(x=\pi/7\)，\(n=567\)：</p>
+<div class="math-block">\[
+\sin\frac{\pi}{14}\sum_{k=1}^{567}\cos\frac{k\pi}{7}
+=\sin\frac{567\pi}{14}\cos\frac{568\pi}{14}.
+\]</div>
+<p>因 \(\sin(\pi/14)\ne0\)，可除以它。又 \(567\pi/14=40\pi+\pi/2\)，\(568\pi/14=40\pi+4\pi/7\)，所以</p>
+<div class="math-block">\[
+\sum_{k=1}^{567}\cos\frac{k\pi}{7}
+=\frac{\cos(4\pi/7)}{\sin(\pi/14)}.
+\]</div>
+<p>又 \(4\pi/7=\pi/2+\pi/14\)，故 \(\cos(4\pi/7)=-\sin(\pi/14)\)。</p>
+<p>答案：\(-1\)。</p>
+</section>
+<section class="question" id="q9" data-year="2015" data-paper="DSE-M2" data-question="9">
+<div class="question-kicker">Question 9</div>
+<h2>第 9 题</h2>
+<div class="math-block">\[
+f(x)=\frac{x^2+12}{x-2}=x+2+\frac{16}{x-2},\quad x\ne2.
+\]</div>
+<p>(a)</p>
+<div class="math-block">\[
+f&#39;(x)=1-\frac{16}{(x-2)^2}=\frac{(x-6)(x+2)}{(x-2)^2}.
+\]</div>
+<p>(b) 临界点为 \(x=-2,6\)。注意定义域分成 \((-\infty,2)\) 与 \((2,\infty)\)，这里的 maximum/minimum 指两支曲线上的 stationary maximum/minimum。</p>
+<div class="math-block">\[
+f(-2)=-4,
+\quad f(6)=12.
+\]</div>
+<p>当 \(x&lt;-2\)，\(f&#39;(x)&gt;0\)；\(-2&lt;x&lt;2\)，\(f&#39;(x)&lt;0\)，故 \(x=-2\) 为左支的 stationary maximum，值为 \(-4\)。当 \(2&lt;x&lt;6\)，\(f&#39;(x)&lt;0\)；\(x&gt;6\)，\(f&#39;(x)&gt;0\)，故 \(x=6\) 为右支的 stationary minimum，值为 \(12\)。</p>
+<p>(c) 垂直渐近线：\(x=2\)。斜渐近线：\(y=x+2\)。</p>
+<p>(d) 与 \(y=14\) 相交：</p>
+<div class="math-block">\[
+\frac{x^2+12}{x-2}=14\Rightarrow x^2-14x+40=0\Rightarrow x=4,10.
+\]</div>
+<p>在区间 \([4,10]\) 上，水平线 \(y=14\) 位于曲线之上，所以所求面积为</p>
+<div class="math-block">\[
+\begin{aligned}
+\int_4^{10}\left(14-f(x)\right)dx
+&amp;=\int_4^{10}\left(12-x-\frac{16}{x-2}\right)dx\\
+&amp;=\left[12x-\frac{x^2}{2}-16\ln|x-2|\right]_4^{10}\\
+&amp;=30-16\ln4.
+\end{aligned}
+\]</div>
+</section>
+<section class="question" id="q10" data-year="2015" data-paper="DSE-M2" data-question="10">
+<div class="question-kicker">Question 10</div>
+<h2>第 10 题</h2>
+<p>令 \(\vec{OA}=\mathbf a\)，\(\vec{OB}=\mathbf b\)。</p>
+<p>\(P\) 是 \(OA\) 中点，故 \(\vec{OP}=\mathbf a/2\)。\(R\) 满足 \(OR:RB=3:1\)，故 \(\vec{OR}=3\mathbf b/4\)。\(Q\) 满足 \(AQ:QB=1:2\)，故</p>
+<div class="math-block">\[
+\vec{OQ}=\frac{2\mathbf a+\mathbf b}{3}.
+\]</div>
+<p>(a)(i) 若 \(PC:CR=t:(1-t)\)，则</p>
+<div class="math-block">\[
+\vec{OC}=(1-t)\vec{OP}+t\vec{OR}=\frac{1-t}{2}\mathbf a+\frac{3t}{4}\mathbf b.
+\]</div>
+<p>又 \(C\) 在 \(OQ\) 上，设 \(\vec{OC}=s\vec{OQ}=\frac{2s}{3}\mathbf a+\frac{s}{3}\mathbf b\)。比较系数：</p>
+<div class="math-block">\[
+\frac{1-t}{2}=\frac{2s}{3},\quad \frac{3t}{4}=\frac{s}{3}.
+\]</div>
+<p>由第二式 \(s=9t/4\)。代入第一式得</p>
+<div class="math-block">\[
+\frac{1-t}{2}=\frac{3t}{2}\Rightarrow t=\frac14.
+\]</div>
+<p>(a)(ii) \(s=9/16\)，即 \(OC/OQ=9/16\)。因此剩余部分 \(CQ/OQ=1-9/16=7/16\)，所以 \(CQ:OQ=7:16\)。</p>
+<p>(b) \(\vec{OA}=20\mathbf i-6\mathbf j-12\mathbf k\)，\(\vec{OB}=16\mathbf i-16\mathbf j\)，\(\vec{OD}=\mathbf i+3\mathbf j-6\mathbf k\)。</p>
+<p>(i)</p>
+<div class="math-block">\[
+\vec{OA}\times\vec{OB}=(-192,-192,-224),
+\]</div>
+<div class="math-block">\[
+|\vec{OA}\times\vec{OB}|=\sqrt{192^2+192^2+224^2}=352.
+\]</div>
+<p>故</p>
+<div class="math-block">\[
+\text{Area}(\triangle OAB)=\frac12\cdot352=176.
+\]</div>
+<p>(ii) 由 (a) 得 \(\vec{OC}=\frac{9}{16}\vec{OQ}=\frac38\vec{OA}+\frac3{16}\vec{OB}\)，故</p>
+<div class="math-block">\[
+\vec{OC}=\left(\frac{21}{2},-\frac{21}{4},-\frac92\right).
+\]</div>
+<p>四面体 \(ABCD\) 体积用从同一顶点 \(A\) 出发的三条边 \(\vec{AB},\vec{AC},\vec{AD}\) 的混合积，直接计算得 \(\left|\det(\vec{AB},\vec{AC},\vec{AD})\right|=252\)：</p>
+<div class="math-block">\[
+\frac16\left|\det(\vec{AB},\vec{AC},\vec{AD})\right|=42.
+\]</div>
+</section>
+<section class="question" id="q11" data-year="2015" data-paper="DSE-M2" data-question="11">
+<div class="question-kicker">Question 11</div>
+<h2>第 11 题</h2>
+<p>(a) 设</p>
+<div class="math-block">\[
+M=\begin{pmatrix}\lambda&amp;1\\ \lambda-\mu+1&amp;\mu\end{pmatrix},\quad
+A=\frac1{\lambda-\mu+2}(I-\mu I+M),\quad
+B=\frac1{\lambda-\mu+2}(I+\lambda I-M).
+\]</div>
+<p>即</p>
+<div class="math-block">\[
+A=\frac1d(M-(\mu-1)I),\quad B=\frac1d((\lambda+1)I-M),\quad d=\lambda-\mu+2.
+\]</div>
+<p>(i) 直接相加得</p>
+<div class="math-block">\[
+A+B=I.
+\]</div>
+<p>由矩阵 \(M\) 的特征多项式可得</p>
+<div class="math-block">\[
+(M-(\lambda+1)I)(M-(\mu-1)I)=O.
+\]</div>
+<p>因此</p>
+<div class="math-block">\[
+AB=BA=O.
+\]</div>
+<p>(ii) 因 \(A+B=I\) 且 \(AB=BA=O\)，</p>
+<div class="math-block">\[
+A^2=A(A+B)=A,
+\quad B^2=(A+B)B=B.
+\]</div>
+<p>(iii) 又由定义</p>
+<div class="math-block">\[
+M=(\lambda+1)A+(\mu-1)B.
+\]</div>
+<p>利用 \(A^2=A\)、\(B^2=B\)、\(AB=BA=O\)，对正整数 \(n\)，</p>
+<div class="math-block">\[
+M^n=((\lambda+1)A+(\mu-1)B)^n=(\lambda+1)^nA+(\mu-1)^nB.
+\]</div>
+<p>(b)</p>
+<div class="math-block">\[
+\begin{pmatrix}4&amp;2\\0&amp;6\end{pmatrix}
+\]</div>
+<p>该矩阵不是 (a) 中 \(M\) 的形式，且若只看对角元对应 \(\lambda=4\)、\(\mu=6\)，也有 \(\mu-\lambda=2\)，不满足 (a) 的条件。因此不可硬套 (a)，改用上三角矩阵模板，直接写作</p>
+<div class="math-block">\[
+\begin{pmatrix}4&amp;2\\0&amp;6\end{pmatrix}=5I+N,
+\quad N=\begin{pmatrix}-1&amp;2\\0&amp;1\end{pmatrix}.
+\]</div>
+<p>注意 \(N^2=I\)，所以</p>
+<div class="math-block">\[
+(5I+N)^{315}=\sum_{r=0}^{315}{315\choose r}5^{315-r}N^r.
+\]</div>
+<p>偶次幂给 \(I\)，奇次幂给 \(N\)。故</p>
+<div class="math-block">\[
+(5I+N)^{315}=\frac{6^{315}+4^{315}}2 I+\frac{6^{315}-4^{315}}2 N.
+\]</div>
+<p>即</p>
+<div class="math-block">\[
+\begin{pmatrix}4&amp;2\\0&amp;6\end{pmatrix}^{315}
+=\begin{pmatrix}
+4^{315}&amp;6^{315}-4^{315}\\
+0&amp;6^{315}
+\end{pmatrix}.
+\]</div>
+<p>其中 \(4^{315}=(2^2)^{315}=2^{630}\)。</p>
+</section>
+<section class="question" id="q12" data-year="2015" data-paper="DSE-M2" data-question="12">
+<div class="question-kicker">Question 12</div>
+<h2>第 12 题</h2>
+<p>(a) 曲线 \(AB\) 为 \(x^2-4y+8=0\)，即 \(y=x^2/4+2\)；线段 \(BC\) 为 \(3x+y-9=0\)，即 \(y=9-3x\)。旋转求体积时需按 \(0\le y\le3\) 与 \(3\le y\le h\) 分段，因为边界曲线在 \(B\) 处改变。</p>
+<p>(i) 联立：</p>
+<div class="math-block">\[
+\frac{x^2}{4}+2=9-3x
+\Rightarrow x^2+12x-28=0
+\Rightarrow x=2\text{ 或 }-14.
+\]</div>
+<p>\(B\) 在第一象限，故 \(B=(2,3)\)。</p>
+<p>(ii) 设 \(A\) 的纵坐标为 \(h&gt;3\)。在曲线 \(AB\) 上，\(x^2=4y-8\)，故 \(x=2\sqrt{y-2}\)。旋转后截面积为 \(\pi x^2=\pi(4y-8)\)，适用于 \(3\le y\le h\)。</p>
+<p>在线段 \(BC\) 上，\(x=(9-y)/3\)，适用于 \(0\le y\le3\)。容量为两个旋转截面积积分之和：</p>
+<div class="math-block">\[
+V=\pi\int_0^3\left(\frac{9-y}{3}\right)^2dy+\pi\int_3^h(4y-8)dy.
+\]</div>
+<p>计算：</p>
+<div class="math-block">\[
+\pi\int_0^3\frac{(9-y)^2}{9}dy=19\pi,
+\]</div>
+<div class="math-block">\[
+\pi\int_3^h(4y-8)dy=\pi(2h^2-8h+6).
+\]</div>
+<p>故</p>
+<div class="math-block">\[
+V=\pi(2h^2-8h+25).
+\]</div>
+<p>(b) 杯底半径为 \(3\)，杯口半径为 \(6\)。杯底对应 \(C=(3,0)\)，杯口半径 \(6\) 在曲线部分满足 \(6^2=4h-8\)，故 \(h=11\)。</p>
+<p>(i)</p>
+<div class="math-block">\[
+V=\pi(2\cdot11^2-8\cdot11+25)=179\pi\text{ cm}^3.
+\]</div>
+<p>(ii) 设水深为 \(s\)。当水量为 \(35\pi\) 时，因下方直线段部分体积为 \(19\pi&lt;35\pi\)，水面已高于 \(B\) 的高度 \(3\) cm，故 \(s&gt;3\)，使用曲线段体积：</p>
+<div class="math-block">\[
+V(s)=19\pi+\pi\int_3^s(4y-8)dy
+=\pi(2s^2-8s+25).
+\]</div>
+<p>令 \(V=35\pi\)：</p>
+<div class="math-block">\[
+2s^2-8s+25=35
+\Rightarrow s^2-4s-5=0
+\Rightarrow s=5.
+\]</div>
+<p>微分：</p>
+<div class="math-block">\[
+\frac{dV}{dt}=\pi(4s-8)\frac{ds}{dt}.
+\]</div>
+<p>给定 \(dV/dt=24\pi\)，在 \(s=5\) 时</p>
+<div class="math-block">\[
+24\pi=12\pi\frac{ds}{dt}
+\Rightarrow \frac{ds}{dt}=2\text{ cm/s}.
+\]</div>
+</section>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const questions = Array.from(document.querySelectorAll(".question"));
+    const navLinks = Array.from(document.querySelectorAll("[data-jump-question]"));
+    const form = document.getElementById("lookup-form");
+    const yearInput = document.getElementById("year-input");
+    const paperInput = document.getElementById("paper-input");
+    const questionInput = document.getElementById("question-input");
+    const statusNode = document.getElementById("lookup-status");
+
+    function normalizePaper(value) {
+      return String(value || "").trim().toUpperCase().replace(/\s+/g, "");
+    }
+
+    function setActive(questionNumber) {
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.dataset.jumpQuestion === String(questionNumber));
+      });
+    }
+
+    function goToQuestion(questionNumber, shouldFocus = true) {
+      const target = document.getElementById("q" + questionNumber);
+      if (!target) return false;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActive(questionNumber);
+      if (shouldFocus) history.replaceState(null, "", "#q" + questionNumber);
+      return true;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const year = yearInput.value.trim();
+      const paper = normalizePaper(paperInput.value);
+      const question = Number.parseInt(questionInput.value.trim(), 10);
+      const acceptedPapers = new Set(["DSE-M2", "M2", "2015-DSE-M2"].map(normalizePaper));
+
+      if (year !== "2015") {
+        statusNode.textContent = "当前页面只接入 2015 年。";
+        return;
+      }
+      if (!acceptedPapers.has(paper)) {
+        statusNode.textContent = "当前页面只接入 DSE-M2。";
+        return;
+      }
+      if (!Number.isInteger(question) || question < 1 || question > 12) {
+        statusNode.textContent = "题号请输入 1 到 12。";
+        return;
+      }
+
+      statusNode.textContent = "";
+      goToQuestion(question);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.dataset.question);
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: [0.1, 0.25, 0.5] });
+
+    questions.forEach((question) => observer.observe(question));
+
+    const initialHash = location.hash.match(/^#q(\d+)$/);
+    if (initialHash) setActive(initialHash[1]);
+  </script>
+</body>
+</html>
